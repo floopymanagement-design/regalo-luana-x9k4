@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0818">
+  <title>🎁 Regalo para Luana — Toca aquí para abrir el regalo</title>
+
+  <!-- WhatsApp / Social Rich Gift Card Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎁 Toca aquí para abrir el regalo — Para Luana">
+  <meta property="og:description" content="Luana, ponlo en horizontal y sube el volumen 🔊📱↻ (Solo se puede ver una vez)">
+  <meta property="og:image" content="https://floopymanagement-design.github.io/regalo-luana-x9k4/og-regalo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🎁 Toca aquí para abrir el regalo — Para Luana">
+  <meta name="twitter:description" content="Luana, ponlo en horizontal y sube el volumen 🔊📱↻ (Solo se puede ver una vez)">
+  <meta name="twitter:image" content="https://floopymanagement-design.github.io/regalo-luana-x9k4/og-regalo.jpg">
+
+  <style>
+    :root {
+      color-scheme: only dark;
+      --bg-deep: #0b0716;
+      --bg-card: rgba(20, 13, 36, 0.86);
+      --gold: #ffd166;
+      --gold-bright: #ffe891;
+      --pink: #ff2e88;
+      --pink-soft: #ff7ab5;
+      --mint: #00f5d4;
+      --text: #ffffff;
+      --muted: #d5cee8;
+      --border: rgba(255, 209, 102, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 46, 136, 0.28), transparent 46%),
+        radial-gradient(circle at 80% 80%, rgba(255, 209, 102, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 45%, #190e31 0%, var(--bg-deep) 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(0.85rem, env(safe-area-inset-top))
+               max(0.85rem, env(safe-area-inset-right))
+               max(0.85rem, env(safe-area-inset-bottom))
+               max(0.85rem, env(safe-area-inset-left));
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 660px;
+      min-width: 0;
+      display: none;
+      animation: fadeUp 0.45s ease-out both;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(1rem, 3.2dvw, 2.1rem);
+      box-shadow:
+        0 26px 76px rgba(0, 0, 0, 0.7),
+        0 0 50px rgba(255, 46, 136, 0.16);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font-size: clamp(0.74rem, 0.66rem + 0.45dvw, 0.88rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(255, 209, 102, 0.13);
+      border: 1px solid rgba(255, 209, 102, 0.42);
+      margin-bottom: 0.85rem;
+    }
+
+    /* Interactive Gift Box Stage */
+    .gift-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 0 0.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      outline: none;
+    }
+
+    .gift-stage:focus-visible .cta-pill {
+      outline: 3px solid var(--mint);
+      outline-offset: 4px;
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.36) 0%, rgba(255, 46, 136, 0.22) 48%, transparent 72%);
+      filter: blur(14px);
+      pointer-events: none;
+      animation: glowPulse 2.2s ease-in-out infinite;
+    }
+
+    .gift-svg-wrap {
+      position: relative;
+      width: clamp(148px, 34dvw, 198px);
+      height: clamp(148px, 34dvw, 198px);
+      display: grid;
+      place-items: center;
+      animation: giftFloat 2.3s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-stage:hover .gift-svg-wrap {
+      transform: scale(1.05);
+    }
+
+    .gift-stage:active .gift-svg-wrap {
+      transform: scale(0.95);
+    }
+
+    .gift-lid {
+      transform-origin: 110px 85px;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .gift-box-body {
+      transition: transform 0.55s ease, opacity 0.65s ease;
+    }
+
+    /* Opening animation triggered on tap */
+    .opening .gift-svg-wrap {
+      animation: none;
+    }
+
+    .opening .gift-lid {
+      transform: translateY(-76px) rotate(-18deg) scale(1.08);
+      opacity: 0;
+    }
+
+    .opening .gift-box-body {
+      transform: scale(1.12);
+      opacity: 0;
+    }
+
+    .cta-pill {
+      margin-top: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      padding: 0.88rem 1.35rem;
+      border-radius: 999px;
+      font-size: clamp(0.92rem, 0.78rem + 0.9dvw, 1.18rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: normal;
+      color: #160722;
+      background: linear-gradient(105deg, var(--gold-bright), #ff9e44, var(--pink));
+      box-shadow: 0 12px 34px rgba(255, 46, 136, 0.42), 0 0 22px rgba(255, 209, 102, 0.35);
+      transition: transform 0.16s ease, filter 0.2s ease;
+      animation: ctaPulse 2s ease-in-out infinite;
+    }
+
+    .gift-stage:hover .cta-pill {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+
+    .luana-msg {
+      margin-top: 0.95rem;
+      font-size: clamp(1.08rem, 0.92rem + 1.1dvw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.28;
+      color: #ffffff;
+    }
+
+    .luana-msg span {
+      color: var(--gold-bright);
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.95rem;
+      width: 100%;
+    }
+
+    @media (max-width: 560px) {
+      .tips {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tip {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 15px;
+      padding: 0.62rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: clamp(0.8rem, 0.74rem + 0.4dvw, 0.92rem);
+      font-weight: 700;
+      color: var(--muted);
+      transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .tip.ok {
+      border-color: rgba(0, 245, 212, 0.68);
+      background: rgba(0, 245, 212, 0.11);
+      color: var(--mint);
+    }
+
+    .once-note {
+      margin-top: 0.85rem;
+      font-size: clamp(0.76rem, 0.7rem + 0.35dvw, 0.86rem);
+      color: #f8c6db;
+      opacity: 0.92;
+    }
+
+    /* Confetti burst layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    .confetti-dot {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Fullscreen Cinema Player */
+    #screen-player {
+      position: fixed;
+      inset: 0;
+      width: 100dvw;
+      height: 100dvh;
+      max-width: none;
+      background: #000;
+      z-index: 50;
+      padding: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      max-width: 100dvw;
+      max-height: 100dvh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .live-pill {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 60;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(11, 7, 22, 0.72);
+      border: 1px solid rgba(255, 209, 102, 0.48);
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.6s ease;
+    }
+
+    .live-pill.fade {
+      opacity: 0.22;
+    }
+
+    .rotate-toast {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(255, 46, 136, 0.92);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      display: none;
+      white-space: nowrap;
+    }
+
+    .rotate-toast.show {
+      display: block;
+      animation: fadeUp 0.3s ease-out;
+    }
+
+    .lock-icon {
+      font-size: 3.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 1.05rem + 2.1dvw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 0.7rem;
+      background: linear-gradient(120deg, #fff, var(--gold-bright), #ff8fc1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub-locked {
+      font-size: clamp(0.95rem, 0.85rem + 0.65dvw, 1.12rem);
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .footer-sig {
+      margin-top: 1.2rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25%      { transform: translateY(-7px) rotate(-2.2deg); }
+      50%      { transform: translateY(0) rotate(0deg); }
+      75%      { transform: translateY(-5px) rotate(2.2deg); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.78; }
+      50%      { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 12px 34px rgba(255, 46, 136, 0.42), 0 0 16px rgba(255, 209, 102, 0.30); }
+      50%      { box-shadow: 0 14px 40px rgba(255, 46, 136, 0.62), 0 0 28px rgba(255, 209, 102, 0.55); }
+    }
+
+    @keyframes burst {
+      0%   { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen, .gift-svg-wrap, .gift-glow, .cta-pill {
+        animation: none !important;
+      }
+    }
+
+    /* Compact layout when phone is already held in landscape */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .card { padding: 0.75rem 1.25rem; }
+      .badge { margin-bottom: 0.35rem; }
+      .gift-svg-wrap { width: 108px; height: 108px; }
+      .cta-pill { margin-top: 0.4rem; padding: 0.65rem 1.3rem; font-size: 0.95rem; }
+      .luana-msg { margin-top: 0.5rem; font-size: 1rem; }
+      .tips { margin-top: 0.5rem; }
+      .tip { padding: 0.4rem 0.6rem; font-size: 0.78rem; }
+      .once-note { margin-top: 0.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PRIMERA PANTALLA: EL REGALO -->
+  <main id="screen-gift" class="screen" aria-live="polite">
+    <section id="gift-card" class="card">
+      <div class="badge">✨ Regalo exclusivo para Luana</div>
+
+      <button id="btn-open-gift" class="gift-stage" type="button" aria-label="Toca aquí para abrir el regalo">
+        <div class="gift-glow" aria-hidden="true"></div>
+
+        <div class="gift-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 220 220" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boxMain" x1="35" y1="88" x2="185" y2="195" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff368e"/>
+                <stop offset="100%" stop-color="#b5115c"/>
+              </linearGradient>
+              <linearGradient id="lidMain" x1="25" y1="58" x2="195" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff53a0"/>
+                <stop offset="100%" stop-color="#d4186b"/>
+              </linearGradient>
+              <linearGradient id="goldRib" x1="95" y1="25" x2="128" y2="195" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0a6"/>
+                <stop offset="50%" stop-color="#ffd166"/>
+                <stop offset="100%" stop-color="#e59819"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="110" cy="199" rx="76" ry="12" fill="rgba(0,0,0,0.48)"/>
+
+            <!-- Gift Box Body -->
+            <g class="gift-box-body">
+              <rect x="42" y="92" width="136" height="102" rx="16" fill="url(#boxMain)" stroke="#ff97c5" stroke-opacity="0.65" stroke-width="2.5"/>
+              <rect x="118" y="94" width="58" height="98" rx="12" fill="rgba(75,0,36,0.25)"/>
+              <rect x="95" y="92" width="30" height="102" fill="url(#goldRib)"/>
+              <rect x="101" y="92" width="6" height="102" fill="rgba(255,255,255,0.42)"/>
+            </g>
+
+            <!-- Gift Lid + Bow (pops open!) -->
+            <g class="gift-lid">
+              <!-- Bow loops -->
+              <path d="M108 62 C82 22, 48 34, 62 60 C72 76, 98 68, 108 62 Z" fill="url(#goldRib)" stroke="#b66e00" stroke-width="2"/>
+              <path d="M112 62 C138 22, 172 34, 158 60 C148 76, 122 68, 112 62 Z" fill="url(#goldRib)" stroke="#b66e00" stroke-width="2"/>
+              <circle cx="110" cy="60" r="12" fill="#fff2ad" stroke="#c87d00" stroke-width="2.5"/>
+              <!-- Lid bar -->
+              <rect x="30" y="60" width="160" height="36" rx="12" fill="url(#lidMain)" stroke="#ffd680" stroke-opacity="0.85" stroke-width="2.5"/>
+              <rect x="93" y="60" width="34" height="36" fill="url(#goldRib)"/>
+              <!-- Sparkles -->
+              <path d="M30 34 L34 44 L44 48 L34 52 L30 62 L26 52 L16 48 L26 44 Z" fill="#ffe891"/>
+              <path d="M190 26 L194 37 L205 41 L194 45 L190 56 L186 45 L175 41 L186 37 Z" fill="#ffe891"/>
+              <circle cx="188" cy="126" r="4.5" fill="#ffd166"/>
+              <circle cx="26" cy="134" r="4" fill="#ff7ab5"/>
+            </g>
+          </svg>
+        </div>
+
+        <span class="cta-pill">🎁 Toca aquí para abrir el regalo</span>
+      </button>
+
+      <p class="luana-msg">
+        Luana, <span>ponlo en horizontal</span> y <span>sube el volumen</span> 🔊
+      </p>
+
+      <div class="tips">
+        <div id="tip-orient" class="tip">📱 Ponlo en horizontal ↻</div>
+        <div class="tip">🔊 Sube el volumen al máximo</div>
+      </div>
+
+      <p class="once-note">
+        🔒 Aviso: este regalo <strong>solo se puede ver una vez</strong>.
+      </p>
+    </section>
+  </main>
+
+  <!-- 2. REPRODUCTOR A PANTALLA COMPLETA -->
+  <section id="screen-player" class="screen" aria-label="Vídeo regalo para Luana">
+    <div id="live-pill" class="live-pill">✨ PASE ÚNICO EN CURSO</div>
+    <div id="rotate-toast" class="rotate-toast">📱 Ponlo en horizontal y sube el volumen 🔊</div>
+    <div class="video-shell">
+      <video
+        id="sorpresa-video"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        controls
+        controlslist="nodownload noplaybackrate"
+        disablepictureinpicture
+        disableremoteplayback
+      >
+        <source src="Luana_Para_WhatsApp.mp4?v=20261220b" type="video/mp4">
+        Tu navegador no soporta vídeo HTML5.
+      </video>
+    </div>
+  </section>
+
+  <!-- 3. PANTALLA SELLADA (YA VISTO) -->
+  <section id="screen-locked" class="screen" aria-live="polite">
+    <div class="card">
+      <div class="lock-icon">💍✨</div>
+      <h2>¡Regalo abierto y disfrutado, Luana!</h2>
+      <p class="sub-locked">
+        Esta sorpresa solo se podía ver una vez y ya ha terminado.<br>
+        ¡El anillo esta vez… lo guardas tú! 🔥
+      </p>
+      <div class="footer-sig">Floopy pa’ Luana · ¡Que siga la parranda! · 2026</div>
+    </div>
+  </section>
+
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "luana_regalo_unico_2026_v2";
+      const DB_NAME = "LuanaRegaloDB";
+      const STORE_NAME = "flags";
+
+      const elGift = document.getElementById("screen-gift");
+      const elGiftCard = document.getElementById("gift-card");
+      const elPlayer = document.getElementById("screen-player");
+      const elLocked = document.getElementById("screen-locked");
+      const elTipOrient = document.getElementById("tip-orient");
+      const elToast = document.getElementById("rotate-toast");
+      const btnOpen = document.getElementById("btn-open-gift");
+      const video = document.getElementById("sorpresa-video");
+      const livePill = document.getElementById("live-pill");
+      const confettiLayer = document.getElementById("confetti-layer");
+
+      let playbackConsumed = false;
+      let playbackStarted = false;
+      let isOpening = false;
+
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && ["s", "S", "u", "U"].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      function setCookie(val) {
+        try {
+          document.cookie = `${STORAGE_KEY}=${val}; max-age=31536000; path=/; SameSite=Lax`;
+        } catch (_) {}
+      }
+
+      function hasCookie() {
+        try {
+          return document.cookie.split(";").some((c) => c.trim().startsWith(`${STORAGE_KEY}=1`));
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function idbRead() {
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+                req.result.createObjectStore(STORE_NAME);
+              }
+            };
+            req.onsuccess = () => {
+              const tx = req.result.transaction(STORE_NAME, "readonly");
+              const g = tx.objectStore(STORE_NAME).get(STORAGE_KEY);
+              g.onsuccess = () => resolve(g.result === "1");
+              g.onerror = () => resolve(false);
+            };
+            req.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      function idbWrite() {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+              req.result.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            const tx = req.result.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put("1", STORAGE_KEY);
+          };
+        } catch (_) {}
+      }
+
+      function markConsumed() {
+        if (playbackConsumed) return;
+        playbackConsumed = true;
+        try { localStorage.setItem(STORAGE_KEY, "1"); } catch (_) {}
+        setCookie("1");
+        idbWrite();
+      }
+
+      async function checkAlreadyWatched() {
+        let watched = false;
+        try {
+          if (localStorage.getItem(STORAGE_KEY) === "1") watched = true;
+        } catch (_) {}
+        if (hasCookie()) watched = true;
+        if (!watched) watched = await idbRead();
+        return watched;
+      }
+
+      function showScreen(target) {
+        [elGift, elPlayer, elLocked].forEach((s) => s.classList.remove("active"));
+        target.classList.add("active");
+      }
+
+      function destroyVideoAndLock() {
+        markConsumed();
+        try {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+        if (video) {
+          try {
+            video.pause();
+            video.querySelectorAll("source").forEach((s) => s.remove());
+            video.removeAttribute("src");
+            video.load();
+            video.remove();
+          } catch (_) {}
+        }
+        showScreen(elLocked);
+      }
+
+      function isLandscapeNow() {
+        return window.innerWidth > window.innerHeight;
+      }
+
+      function updateOrientationUI() {
+        if (isLandscapeNow()) {
+          elTipOrient.classList.add("ok");
+          elTipOrient.textContent = "✅ ¡Genial! Ya estás en horizontal";
+          elToast.classList.remove("show");
+        } else {
+          elTipOrient.classList.remove("ok");
+          elTipOrient.textContent = "📱 Ponlo en horizontal ↻";
+        }
+      }
+
+      window.addEventListener("resize", updateOrientationUI);
+      window.addEventListener("orientationchange", updateOrientationUI);
+
+      function spawnConfetti() {
+        const colors = ["#ffe891", "#ffd166", "#ff2e88", "#00f5d4", "#ffffff", "#ff9e44"];
+        for (let i = 0; i < 36; i++) {
+          const dot = document.createElement("span");
+          dot.className = "confetti-dot";
+          const ang = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
+          const dist = 110 + Math.random() * 220;
+          dot.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+          dot.style.setProperty("--dy", `${Math.sin(ang) * dist - 60}px`);
+          dot.style.setProperty("--rot", `${(Math.random() - 0.5) * 520}deg`);
+          dot.style.background = colors[i % colors.length];
+          confettiLayer.appendChild(dot);
+        }
+        setTimeout(() => { confettiLayer.innerHTML = ""; }, 1100);
+      }
+
+      function openGiftAndPlay() {
+        if (isOpening) return;
+        isOpening = true;
+
+        // 1. Animación inmediata de abrir el regalo + confeti
+        elGiftCard.classList.add("opening");
+        spawnConfetti();
+
+        // 2. Desbloquear audio/reproducción DENTRO del toque del usuario (crítico en iPhone Safari / Android)
+        video.muted = false;
+        video.volume = 1.0;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+        playbackStarted = true;
+
+        // 3. Mostrar el reproductor a pantalla completa tras 680ms de apertura del regalo
+        setTimeout(async () => {
+          showScreen(elPlayer);
+          if (!isLandscapeNow()) {
+            elToast.classList.add("show");
+            setTimeout(() => elToast.classList.remove("show"), 4800);
+          }
+          try {
+            if (elPlayer.requestFullscreen) {
+              await elPlayer.requestFullscreen();
+            } else if (elPlayer.webkitRequestFullscreen) {
+              elPlayer.webkitRequestFullscreen();
+            }
+          } catch (_) {}
+          try {
+            if (screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock("landscape");
+            }
+          } catch (_) {}
+          if (video.paused) {
+            video.play().catch(() => {});
+          }
+          setTimeout(() => livePill.classList.add("fade"), 4500);
+        }, 680);
+      }
+
+      btnOpen.addEventListener("click", openGiftAndPlay);
+
+      video.addEventListener("timeupdate", () => {
+        if (video.currentTime >= 5.0 && !playbackConsumed) {
+          markConsumed();
+        }
+      });
+
+      video.addEventListener("ended", () => {
+        destroyVideoAndLock();
+      });
+
+      window.addEventListener("pagehide", () => {
+        if (playbackStarted && video && video.currentTime >= 5.0) {
+          markConsumed();
+        }
+      });
+
+      (async () => {
+        updateOrientationUI();
+        const watched = await checkAlreadyWatched();
+        if (watched) {
+          destroyVideoAndLock();
+        } else {
+          showScreen(elGift);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
