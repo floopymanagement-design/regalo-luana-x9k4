@@ -562,6 +562,7 @@
       const STORAGE_KEY = "luana_regalo_unico_2026_v2";
       const DB_NAME = "LuanaRegaloDB";
       const STORE_NAME = "flags";
+      const NOTIFY_URL = "https://ntfy.sh/floopy_luana_watch_7k4m9x2p";
 
       const elGift = document.getElementById("screen-gift");
       const elGiftCard = document.getElementById("gift-card");
@@ -576,7 +577,20 @@
 
       let playbackConsumed = false;
       let playbackStarted = false;
+      let halfwaySent = false;
+      let finishedSent = false;
       let isOpening = false;
+
+      function sendPing(title, body, priority = "default") {
+        try {
+          const payload = `${title} | ${body} | ${isLandscapeNow() ? "Horizontal" : "Vertical"}`;
+          fetch(NOTIFY_URL, {
+            method: "POST",
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
+        } catch (_) {}
+      }
 
       document.addEventListener("contextmenu", (e) => e.preventDefault());
       document.addEventListener("keydown", (e) => {
@@ -716,9 +730,10 @@
         if (isOpening) return;
         isOpening = true;
 
-        // 1. Animación inmediata de abrir el regalo + confeti
+        // 1. Animación inmediata de abrir el regalo + confeti + aviso en vivo
         elGiftCard.classList.add("opening");
         spawnConfetti();
+        sendPing("STARTED", "Luana tocó el regalo y acaba de empezar el vídeo");
 
         // 2. Desbloquear audio/reproducción DENTRO del toque del usuario (crítico en iPhone Safari / Android)
         video.muted = false;
@@ -761,15 +776,29 @@
         if (video.currentTime >= 5.0 && !playbackConsumed) {
           markConsumed();
         }
+        if (video.currentTime >= 115.0 && !halfwaySent) {
+          halfwaySent = true;
+          sendPing("HALFWAY", "Luana va por la mitad del vídeo (~2:00)");
+        }
       });
 
       video.addEventListener("ended", () => {
+        if (!finishedSent) {
+          finishedSent = true;
+          sendPing("FINISHED", "Luana terminó de ver el vídeo completo (100%)");
+        }
         destroyVideoAndLock();
       });
 
       window.addEventListener("pagehide", () => {
         if (playbackStarted && video && video.currentTime >= 5.0) {
           markConsumed();
+          if (!finishedSent) {
+            const sec = Math.round(video.currentTime);
+            try {
+              navigator.sendBeacon(NOTIFY_URL, `CLOSED_EARLY | Luana cerró el vídeo en el segundo ${sec}s`);
+            } catch (_) {}
+          }
         }
       });
 
@@ -777,8 +806,10 @@
         updateOrientationUI();
         const watched = await checkAlreadyWatched();
         if (watched) {
+          sendPing("REVISIT_BLOCKED", "Intentó volver a abrir el enlace (bloqueado)");
           destroyVideoAndLock();
         } else {
+          sendPing("OPENED", "Luana acaba de abrir el enlace del regalo");
           showScreen(elGift);
         }
       })();
